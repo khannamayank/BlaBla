@@ -1,0 +1,16 @@
+<header class="bg-blue-400 p-5 px-15 rounded-md">
+            <nav class="flex justify-between items-center">
+                <ul class="flex gap-5 text-2xl">
+                    <li class="underline text-black">Home</li>
+                    <li class="hover:text-black transition duration-300"><a href="/showrides/<%=user._id%>">Show rides</a></li>
+                    <li class="hover:text-black transition duration-300"><a href="/publishrides/<%=user._id%>">Publish Rides</a></li>
+                    <li class="hover:text-black transition duration-300"><a href="/showpublishridepage/<%=user._id%>">Create Ride</a></li>
+                </ul>
+                    <% if(user.profilepic=="defaultprofile"){ %>
+                        <div class="flex flex-col items-center group hover:cursor-pointer"><a href="/profile/<%=user._id%>" class="h-10 w-10 rounded-full text-white text-4xl"><i class="fa-solid fa-user group-hover:text-zinc-600 transition duration-300"></i></a><span><%=user.name%></span></div>
+                        <% }else{ %>
+                        <div class="profile rounded-full flex flex-col items-center rounded-lg cursor-pointer hover:opacity-90"><a href="/profile/<%=user._id%>"><img src="uploads\<%=user.profilepic%>" class="w-15 h-15 rounded-full"></a><span><%=user.name%></span></div>
+                    <% } %>
+                <!-- <button class="bg-red-400 text-white text-md font-semibold p-2 rounded-md cursor-pointer hover:opacity-90">Log out</button> -->
+            </nav>
+        </header>

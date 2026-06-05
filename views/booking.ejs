@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seat Selection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white flex flex-col gap-3 rounded-lg p-10 shadow-lg">
+      <h1 class="text-4xl font-semibold text-blue-600"><%=ride.from%> &rarr; <%=ride.to%></h1>
+      <div>
+        <p class="font-semibold text-lg">Driver Name: <%=user.name%></p>
+        <p class="font-semibold text-md">Seats: <%=ride.availableseats%></p>
+        <p class="font-semibold text-md">Date: <%=new Date(ride.dateofride).toDateString()%></p>
+        <p class="font-semibold text-md">Time: <%=ride.departuretime%></p>
+        <p class="font-semibold text-md">Price per seat: <%=ride.price%></p>
+        <p class="font-semibold text-xl border py-3 mt-2 rounded-md px-1 mb-2" data-price="<%=ride.price%>">Total amount: <span class="totalamount font-semibold text-xl text-blue-400"></span></p>
+        <div class="flex justify-between items-center">
+        <p class="">Seats:</p>
+        <div class="flex gap-2">
+        <button class="border px-2 text-3xl bg-gray-50 rounded-md hover:opacity-90" onclick="decrease()">-</button><input type="number" value="1" min="1" max="<%=ride.availableseats%>" class="seats border border-black outline-none rounded-md text-center text-xl bg-gray-200 w-10 h-10"><button onclick="increase()" class="border px-2 rounded-md text-3xl bg-gray-50 hover:opacity-90">+</button>
+        </div>
+        </div>
+        <button onclick="booknow()" class="booknowbtn bg-blue-400 inline-block p-2 mt-2 cursor-pointer hover:opacity-90 text-white rounded-lg">Book Now</button>
+      </div>
+  </div>
+  <script>
+    function booknow(){
+      location.href=`/book/?rideid=<%=ride._id%>&userid=<%=user._id%>&seats=${seats.value}&bookingtime=${Date.now()}`;
+    }
+    let seats=document.querySelector(".seats");
+    let maxseats=Number(seats.getAttribute("max"));
+    const totalamt=document.querySelector(".totalamount");
+    const price=totalamt.parentElement.dataset.price;
+    totalamt.innerHTML="&#8377; " +seats.value*price;
+    console.log(totalamt);
+    function decrease(){
+      if(seats.value!=1){
+      seats.value=Number(seats.value)-1;
+
+      totalamt.innerHTML="&#8377; " +Number(seats.value)*Number(price);
+      }
+    }
+
+    function increase(){
+        if(Number(seats.value)!=maxseats){
+        seats.value=Number(seats.value)+1;
+        totalamt.innerHTML="&#8377; " +Number(seats.value)*Number(price);
+        }
+    }
+  </script>
+</body>
+</html>

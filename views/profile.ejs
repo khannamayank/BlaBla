@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* .profile{
+            display:none;
+        }
+        header{
+            background-color:white;
+        } */
+    </style>
+</head>
+<body>
+    <div>
+        <div class="mt-5">
+            <h3 class="text-center text-5xl text-blue-400 font-semibold underline underline-offset-8">About You</h3>
+            <div class="flex flex-col items-center gap-4">
+            <div class="p-5 mt-10 rounded-lg h-fit px-20 flex items-center gap-10 border-1 w-[60vw] hover:bg-zinc-50 group cursor-pointer" onclick="location.href='/updateprofile/<%=user.id%>'">
+                <%if(user.profilepic=="defaultprofile"){ %>
+                    <div class="border-1 h-30 w-30 rounded-full flex items-center justify-center text-5xl text-blue-400"><i class="fa-solid fa-user"></i></div>
+                <% }else{ %>
+                    <div class="border-1 h-30 w-30 rounded-full overflow-hidden"><img src="/uploads/<%=user.profilepic%>"></div>
+               <% } %>
+                <div class="flex flex-col gap-2">
+                <div class="text-5xl"><%=user.name%></div>
+                <div class="text-md text-zinc-400"><%=user.email%></div>
+            </div>
+            <div class="ml-auto text-2xl group-hover:text-blue-400 duration-100 flex items-center flex-col gap-3"><i class="fa-solid fa-arrow-up-right-from-square"></i><p class="text-xs invisible group-hover:visible">Update Profile</p></div>
+            </div>
+            <div class="border-1 w-[60vw] rounded-md p-5 flex flex-col gap-3">
+                <h3 class="text-blue-400 font-semibold text-4xl">Personal Info</h3>
+                <div class="flex flex-col">
+                    <p class="text-lg">Phone:<%=user.phone%></p>
+                    <p class="text-lg">Age:<%=user.age%></p>
+                </div>
+            </div>
+            <div class="border-1 w-[60vw] rounded-md p-5">
+                <h3 class="text-blue-400 text-2xl">Timestamp</h3>
+                <% if(user.createdAt){ %>
+                <p class="text-xl text-zinc-600 font-semibold">
+                <%= new Date(user.createdAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+                }) %></p>
+                <% } %>
+                <% if(user.updatedAt){ %>
+                <p>Last Updated: <%= new Date(user.updatedAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+                }) %></p>
+                <% } %>
+            </div>
+            <div class="flex border-1 p-5 w-[60vw] rounded-md justify-around items-center">
+                <h3 class="text-3xl text-zinc-500">Actions</h3>
+                <div class="flex gap-3">
+                <button class="logout-btn p-2 px-3 bg-orange-400 rounded-md cursor-pointer duration-300 hover:opacity-90" onclick="logout()">Logout</button>
+                <a href="/deleteaccount/<%=user._id%>" class="p-2 px-3 bg-red-600 rounded-md cursor-pointer duration-300 hover:opacity-90">Delete Account</a>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function logout(){
+            const isconf=confirm("Are you sure you want to logout");
+            if(isconf){
+                location.href="/";
+            }
+        }
+    </script>
+</body>
+</html>
